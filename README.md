@@ -1,6 +1,6 @@
 # Juris-IA
 
-Juris-IA est une plateforme web d’assistance juridique augmentée par intelligence artificielle. Elle permet d’analyser des documents juridiques (contrats, décisions, etc.), d’obtenir des réponses à des questions ciblées sur ces documents, et de bénéficier d’un chatbot spécialisé dans le droit. L’application est pensée pour les professionnels du droit, les entrepreneurs, ou toute personne souhaitant obtenir une aide juridique rapide et personnalisée, tout en gardant la maîtrise sur ses propres documents.
+Juris-IA est une plateforme web d’assistance juridique augmentée par intelligence artificielle. Elle permet d’analyser des documents juridiques (contrats, décisions, etc.), d’obtenir des réponses à des questions ciblées sur ces documents, et de bénéficier d’un chatbot spécialisé dans le droit. L’application est pensée pour les professionnels du droit, les entrepreneurs, ou toute personne souhaitant obtenir une aide juridique rapide et personnalisée.
 
 ---
 
@@ -113,7 +113,7 @@ npm run dev
 
 ## 🔒 Sécurité & confidentialité
 
-- Les documents téléversés sont traités localement puis supprimés après analyse.
+- Le fichier téléversé est supprimé du serveur après lecture. Son texte est envoyé à OpenAI, dont l’IA écrit la réponse.
 - Les conversations et historiques sont liés à l’utilisateur et non publics.
 - Authentification JWT, mots de passe hashés, cookies HTTP-only.
 
