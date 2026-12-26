@@ -133,4 +133,12 @@ npm run dev
 
 ---
 
+## 🙏 Crédits
+
+Le projet part du tutoriel vidéo [AI SaaS Chat Bot using MERN Stack](https://www.youtube.com/watch?v=wrHTcjSZQ1Y) de freeCodeCamp : un chatbot relié à OpenAI, avec des comptes et un historique des messages. Son code, [MERN-AI-ChatBot](https://github.com/Nikhilthadani/MERN-AI-ChatBot) de Nikhilthadani, est sous licence MIT. Cette licence est reproduite dans le fichier [LICENSE](LICENSE).
+
+J’y ai ajouté les questions sur un document, la base d’articles de droit avec sa recherche, l’espace d’administration, les conversations séparées et les réglages du compte.
+
+---
+
 **Auteur : [Ilan9903](https://github.com/Ilan9903)**
