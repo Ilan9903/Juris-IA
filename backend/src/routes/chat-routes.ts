@@ -1,4 +1,3 @@
-// src/routes/chat-routes.ts
 import { Router } from "express";
 import {
   addMessageToConversation,
@@ -13,7 +12,7 @@ import { chatCompletionValidator, validate } from "../utils/validators.js";
 
 const chatRoutes = Router();
 
-// NOUVELLES ROUTES POUR LES CONVERSATIONS
+// Conversations
 chatRoutes.get("/conversations", verifyToken, getAllConversations); // Obtenir la liste des conversations (titres/IDs)
 chatRoutes.get("/conversations/:id", verifyToken, getMessagesForConversation); // Obtenir les messages d'une conversation spécifique
 chatRoutes.post("/conversations", verifyToken, createNewConversation); // Créer une nouvelle conversation

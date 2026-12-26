@@ -1,4 +1,3 @@
-// frontend_src/components/modals/ConfirmationModal.tsx
 import { Box, Button, Modal, Stack, Typography } from "@mui/material";
 
 // Style de la modale, simple et centré

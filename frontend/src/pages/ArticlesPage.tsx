@@ -1,5 +1,4 @@
-// frontend_src/pages/ArticlesPage.tsx
-import SearchIcon from '@mui/icons-material/Search'; // Ajouté pour l'icône de loupe
+import SearchIcon from '@mui/icons-material/Search';
 import {
     Box,
     Button,
@@ -10,7 +9,7 @@ import {
     CircularProgress,
     Container,
     Grid,
-    InputAdornment, // Ajouté pour l'icône/spinner
+    InputAdornment,
     Pagination,
     Paper,
     TextField,

@@ -1,18 +1,17 @@
-// frontend_src/context/UIContext.tsx
 import { createContext, ReactNode, useContext, useState } from 'react';
 
-// Définir la structure de notre contexte
+// Structure du contexte
 interface UIContextType {
     isProfileModalOpen: boolean;
     isSettingsModalOpen: boolean;
-    isCompactMode: boolean; // NOUVEAU
+    isCompactMode: boolean;
     openProfileModal: () => void;
     closeProfileModal: () => void;
     openSettingsModal: () => void;
     closeSettingsModal: () => void;
     navigateToSettings: () => void;
     navigateToProfile: () => void;
-    toggleCompactMode: () => void; // NOUVEAU
+    toggleCompactMode: () => void;
 }
 
 // Créer le contexte
@@ -22,7 +21,7 @@ const UIContext = createContext<UIContextType | undefined>(undefined);
 export const UIProvider = ({ children }: { children: ReactNode }) => {
     const [isProfileModalOpen, setProfileModalOpen] = useState(false);
     const [isSettingsModalOpen, setSettingsModalOpen] = useState(false);
-    const [isCompactMode, setCompactMode] = useState(false); // NOUVEAU état
+    const [isCompactMode, setCompactMode] = useState(false);
 
     const openProfileModal = () => setProfileModalOpen(true);
     const closeProfileModal = () => setProfileModalOpen(false);
@@ -43,7 +42,7 @@ export const UIProvider = ({ children }: { children: ReactNode }) => {
         setTimeout(() => openProfileModal(), 200);
     };
 
-    // NOUVELLE fonction pour basculer le mode compact
+    // Basculer le mode compact
     const toggleCompactMode = () => setCompactMode(prev => !prev);
 
     const value = {

@@ -1,5 +1,3 @@
-// src/models/PromptTemplate.ts
-
 import mongoose from 'mongoose';
 
 const promptTemplateSchema = new mongoose.Schema({

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { adminDeleteArticle, adminGetAllArticles } from "../../helpers/api-communicator";
 import ConfirmationModal from '../modals/ConfirmationModal';
-import ArticleModal from './modals/ArticleModal'; // Importer la nouvelle modale
+import ArticleModal from './modals/ArticleModal';
 
 interface Article {
     _id: string;
@@ -14,7 +14,7 @@ interface Article {
     category: string[];
     createdAt: string;
     updatedAt: string;
-    content: string; // Ajouter content pour l'édition
+    content: string;
 }
 
 const ArticleManagement = () => {

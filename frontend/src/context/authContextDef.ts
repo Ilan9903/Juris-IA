@@ -1,6 +1,6 @@
 import { createContext } from "react";
 
-// Type User (peut rester ici si tu veux, ou le bouger ailleurs pour les types globaux)
+// Type User
 type User = {
     name: string;
     email: string;

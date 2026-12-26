@@ -1,11 +1,10 @@
-// frontend_src/components/Header.tsx
 import AdminPanelSettingsIcon from "@mui/icons-material/AdminPanelSettings";
 import LogoutIcon from '@mui/icons-material/Logout';
-import MenuIcon from '@mui/icons-material/Menu'; // Importer l'icône du menu
-import { AppBar, Avatar, Badge, Box, IconButton, Toolbar, Tooltip, useMediaQuery, useTheme } from "@mui/material"; // Ajout de Box
+import MenuIcon from '@mui/icons-material/Menu';
+import { AppBar, Avatar, Badge, Box, IconButton, Toolbar, Tooltip, useMediaQuery, useTheme } from "@mui/material";
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useUI } from "../context/UIContext"; // Importer le contexte UI
+import { useUI } from "../context/UIContext";
 import { useAuth } from "../context/useAuth";
 import Logo from "./shared/Logo";
 import NavigationLink from "./shared/NavigationLink";
@@ -55,7 +54,6 @@ const UserStatusBadge: React.FC<UserStatusBadgeProps> = ({ status, avatarSrc, us
   );
 };
 
-// Le composant Header reçoit maintenant la prop onMenuClick
 const Header = ({ onMenuClick }: { onMenuClick: () => void }) => {
   const auth = useAuth();
   const { openProfileModal } = useUI();
@@ -91,9 +89,9 @@ const Header = ({ onMenuClick }: { onMenuClick: () => void }) => {
       <AppBar
         sx={{
           bgcolor: "transparent",
-          position: "fixed", // Assurez-vous qu'il est "fixed" et non "absolute" pour rester en place au scroll
+          position: "fixed",
           boxShadow: "none",
-          top: 8, // Collé en haut
+          top: 8, // 8px d'écart avec le haut de l'écran
           width: "100%",
           zIndex: 1100,
         }}
@@ -107,7 +105,7 @@ const Header = ({ onMenuClick }: { onMenuClick: () => void }) => {
                 color="inherit" // Hérite la couleur du parent (blanc par défaut dans la Toolbar)
                 edge="start" // Pour un meilleur positionnement à gauche
                 onClick={onMenuClick} // Appelle la fonction passée par App.tsx
-                sx={{ mr: 0, ml: 1 }} // Marge à droite pour espacer du logo
+                sx={{ mr: 0, ml: 1 }} // Marge à gauche ; l'écart avec le logo vient du gap du parent
               >
                 <MenuIcon />
               </IconButton>
@@ -137,7 +135,7 @@ const Header = ({ onMenuClick }: { onMenuClick: () => void }) => {
                     to="/chat"
                     text="Juris IA"
                     textColor="white"
-                    // Ajout d'un style conditionnel pour réduire sa taille sur mobile
+                    // Taille réduite sur mobile
                     style={isMobile ? { padding: '6px 10px', fontSize: '0.8rem' } : {}}
                   />
                 )}

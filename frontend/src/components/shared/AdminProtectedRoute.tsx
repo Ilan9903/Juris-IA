@@ -1,4 +1,3 @@
-// frontend_src/components/shared/AdminProtectedRoute.tsx
 import { Box, CircularProgress } from "@mui/material";
 import toast from "react-hot-toast";
 import { Navigate, Outlet } from "react-router-dom";
@@ -7,12 +6,12 @@ import { useAuth } from "../../context/useAuth";
 const AdminProtectedRoute = () => {
     const auth = useAuth();
 
-    // Si l'application est encore en train de vérifier l'authentification, on peut afficher un loader
+    // Loader pendant la vérification de l'authentification
     if (auth.loading) {
         return (
             <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }}>
                 <CircularProgress />
-            </Box> // Ou un spinner plus élaboré
+            </Box>
         );
     }
 

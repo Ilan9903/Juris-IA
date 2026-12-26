@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material"; // Ajout de Typography pour la route index
+import { Box, Typography } from "@mui/material";
 import { useState } from "react";
 import { Route, Routes } from "react-router-dom";
 
@@ -16,15 +16,14 @@ import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import Signup from "./pages/Signup";
 
-// Imports des nouvelles pages et composants admin
+// Pages et composants admin
 import ArticleManagement from "./components/admin/ArticleManagement";
 import PromptManagement from "./components/admin/PromptManagement";
 import UserManagement from "./components/admin/UserManagement";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 
 
-// Hauteur standard d'un header Material-UI sur desktop.
-// Mesurez la hauteur réelle de votre Header avec l'inspecteur pour une valeur exacte.
+// Espace réservé sous le header fixe, repris dans Login.tsx et Signup.tsx
 const ACTUAL_HEADER_HEIGHT = "100px";
 
 const App = () => {
@@ -51,7 +50,6 @@ const App = () => {
         }}
       >
         <Routes>
-          {/* Routes existantes */}
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
@@ -64,10 +62,10 @@ const App = () => {
           <Route path="/articles" element={<ArticlesPage />} />
           <Route path="/articles/:id" element={<ArticleDetailPage />} />
 
-          {/* --- NOUVELLES ROUTES POUR L'ADMINISTRATION --- */}
-          {/* Toutes les routes à l'intérieur ici seront protégées par AdminProtectedRoute */}
+          {/* Routes pour l'administration */}
+          {/* Toutes les routes à l'intérieur sont protégées par AdminProtectedRoute */}
           <Route element={<AdminProtectedRoute />}>
-            {/* La route /admin utilisera AdminDashboard comme layout */}
+            {/* La route /admin utilise AdminDashboard comme layout */}
             <Route path="/admin" element={<AdminDashboard />}>
               {/* La page par défaut du tableau de bord (ex: /admin) */}
               <Route index element={

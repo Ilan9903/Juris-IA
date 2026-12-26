@@ -1,4 +1,3 @@
-// frontend_src/components/modals/SettingsModal.tsx
 import CloseIcon from '@mui/icons-material/Close';
 import { Box, Button, Divider, IconButton, Modal, Stack, Switch, TextField, Typography } from "@mui/material";
 import axios from "axios";

@@ -1,15 +1,14 @@
-// src/utils/checkRole.ts
 import { NextFunction, Request, Response } from "express";
 
 // Interface locale pour étendre Request avec la propriété 'user', y compris les permissions
-// C'est la même interface que celle utilisée dans token-manager.ts et admin-routes.ts
+// 'user' est déclaré à l'identique dans token-manager.ts, admin-routes.ts et admin-controller.ts
 interface AuthenticatedRequest extends Request {
     user?: {
         _id: string;
         name: string;
         email: string;
         role: "user" | "admin" | "redacteur";
-        permissions?: string[]; // Maintenant, nous nous basons sur CE tableau
+        permissions?: string[];
     };
 }
 
@@ -20,7 +19,7 @@ export const checkPermission = (requiredPermissions: string[]) => {
 
         // 1. Vérifier si req.user existe (devrait être le cas si verifyToken est passé)
         if (!req.user) {
-            // Ce cas ne devrait théoriquement pas arriver si verifyToken est exécuté avant et est strict.
+            // Ne devrait pas arriver si verifyToken est exécuté avant
             console.log(`[${new Date().toISOString()}] --- checkPermission Middleware: req.user non défini. Non authentifié.`);
             return res.status(401).json({ message: "Utilisateur non authentifié." });
         }
@@ -41,7 +40,3 @@ export const checkPermission = (requiredPermissions: string[]) => {
         next();
     };
 };
-
-// Renomme l'ancienne fonction checkRole (si elle existe toujours)
-// export const checkRole = (allowedRoles: Array<"user" | "redacteur" | "admin">) => { /* ... */ };
-// Tu peux supprimer l'ancienne implémentation de checkRole si tu ne l'utilises plus.

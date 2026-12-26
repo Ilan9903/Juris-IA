@@ -1,4 +1,3 @@
-// controllers/legal-article-controller.ts
 import { Request, Response } from "express";
 import mongoose from "mongoose";
 import { LegalArticle } from "../models/LegalArticle.js";
@@ -28,12 +27,7 @@ export const getArticles = async (req: Request, res: Response) => {
 
         // Filtre par catégorie
         if (category && typeof category === "string") {
-            filter.category = category; // Recherche les articles qui ONT CETTE catégorie dans leur tableau de catégories
-            // Si vous voulez conserver la logique "OU isUniversal", il faut l'adapter :
-            // filter.$or = [{ category: category }, { isUniversal: true }];
-            // Attention : combiner $or avec d'autres filtres nécessite parfois de structurer la requête différemment.
-            // Pour l'instant, simplifions : si 'category' est là, on filtre sur cette catégorie.
-            // Si vous avez besoin de la logique $or combinée au search, dites-le moi.
+            filter.category = category; // Articles qui ont cette catégorie dans leur tableau
         }
 
         // Filtre par terme de recherche (sur title et content)
@@ -46,10 +40,7 @@ export const getArticles = async (req: Request, res: Response) => {
             console.log(`[${new Date().toISOString()}] --- getArticles Controller: Application du filtre de recherche: "${search}"`);
         }
 
-        // Si 'category' et 'search' sont tous les deux présents, ils seront combinés par un ET implicite
-        // (sauf si l'un d'eux utilise $or, auquel cas la structure du filtre global doit être gérée avec $and si nécessaire)
-        // Pour l'instant, si search est présent, il utilise $or pour title/content. Si category est aussi présent,
-        // MongoDB cherchera les documents où (category = X) AND (title matches OR content matches). C'est généralement le comportement souhaité.
+        // 'category' et 'search' ensemble : combinés par un ET implicite
 
 
         const pageNum = parseInt(page as string, 10) || 1;
@@ -58,7 +49,7 @@ export const getArticles = async (req: Request, res: Response) => {
         let articlesQuery = LegalArticle.find(filter)
             .sort({ createdAt: -1 });
 
-        // Logique pour le carrousel (si SEULEMENT limit est fourni, et pas page, et pas de recherche)
+        // Carrousel : limit, sans page ni recherche
         if (limit && !page && !search) { // On ne veut pas que le carrousel soit affecté par la recherche
             const carouselLimit = parseInt(limit as string, 10);
             if (!isNaN(carouselLimit) && carouselLimit > 0) {
@@ -69,7 +60,7 @@ export const getArticles = async (req: Request, res: Response) => {
         }
 
         // Logique pour la pagination et la recherche combinées
-        const totalArticles = await LegalArticle.countDocuments(filter); // Le filtre inclut maintenant la recherche
+        const totalArticles = await LegalArticle.countDocuments(filter); // Le filtre inclut la recherche
         const totalPages = Math.ceil(totalArticles / limitNum);
 
         const articles = await articlesQuery
@@ -119,7 +110,6 @@ export const getArticleCategories = async (req: Request, res: Response) => {
     try {
         console.log(`[${new Date().toISOString()}] --- DEBUG: Type de LegalArticle: ${typeof LegalArticle}, distinct existe: ${LegalArticle && typeof LegalArticle.distinct === 'function'}`);
 
-        // Ligne originale qui pourrait poser problème
         const categories = await LegalArticle.distinct("category");
         console.log(`[${new Date().toISOString()}] --- DEBUG: Résultat de distinct:`, categories);
 
@@ -129,7 +119,7 @@ export const getArticleCategories = async (req: Request, res: Response) => {
         }
 
         console.log(`[${new Date().toISOString()}] --- getArticleCategories: Catégories brutes: ${categories.join(', ')}`);
-        const validCategories = categories.filter(cat => cat != null && typeof cat === 'string' && cat.trim() !== ''); // Assurez-vous que cat est une chaîne
+        const validCategories = categories.filter(cat => cat != null && typeof cat === 'string' && cat.trim() !== '');
         console.log(`[${new Date().toISOString()}] --- getArticleCategories: Catégories valides: ${validCategories.join(', ')}`);
 
         return res.status(200).json({ message: "Catégories récupérées avec succès.", categories: validCategories });

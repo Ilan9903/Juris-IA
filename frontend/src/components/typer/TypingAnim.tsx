@@ -8,7 +8,6 @@ const TypingAnim = () => {
   return (
     <TypeAnimation
       sequence={[
-        // Same substring at the start will only be typed once, initially
         "Chat avec Juris IA ⚖️",
         1000,
         "Ton assistant IA Juridique 💼",
