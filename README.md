@@ -1,6 +1,6 @@
 # Juris-IA
 
-Juris-IA est une plateforme web d’assistance juridique augmentée par intelligence artificielle. Elle permet d’analyser des documents juridiques (contrats, décisions, etc.), d’obtenir des réponses à des questions ciblées sur ces documents, et de bénéficier d’un chatbot spécialisé dans le droit. L’application est pensée pour les professionnels du droit, les entrepreneurs, ou toute personne souhaitant obtenir une aide juridique rapide et personnalisée, tout en gardant la maîtrise sur ses propres documents.
+Juris-IA est une plateforme web d’assistance juridique augmentée par intelligence artificielle. Elle permet d’analyser des documents juridiques (contrats, décisions, etc.), d’obtenir des réponses à des questions ciblées sur ces documents, et de bénéficier d’un chatbot spécialisé dans le droit. L’application est pensée pour les professionnels du droit, les entrepreneurs, ou toute personne souhaitant obtenir une aide juridique rapide et personnalisée.
 
 ---
 
@@ -113,7 +113,7 @@ npm run dev
 
 ## 🔒 Sécurité & confidentialité
 
-- Les documents téléversés sont traités localement puis supprimés après analyse.
+- Le fichier téléversé est supprimé du serveur après lecture. Son texte est envoyé à OpenAI, dont l’IA écrit la réponse.
 - Les conversations et historiques sont liés à l’utilisateur et non publics.
 - Authentification JWT, mots de passe hashés, cookies HTTP-only.
 
@@ -130,6 +130,14 @@ npm run dev
 
 - Issues et PR bienvenues !
 - Pour toute suggestion ou bug, ouvrez une issue sur le dépôt.
+
+---
+
+## 🙏 Crédits
+
+Le projet part du tutoriel vidéo [AI SaaS Chat Bot using MERN Stack](https://www.youtube.com/watch?v=wrHTcjSZQ1Y) de freeCodeCamp : un chatbot relié à OpenAI, avec des comptes et un historique des messages. Son code, [MERN-AI-ChatBot](https://github.com/Nikhilthadani/MERN-AI-ChatBot) de Nikhilthadani, est sous licence MIT. Cette licence est reproduite dans le fichier [LICENSE](LICENSE).
+
+J’y ai ajouté les questions sur un document, la base d’articles de droit avec sa recherche, l’espace d’administration, les conversations séparées et les réglages du compte.
 
 ---
 

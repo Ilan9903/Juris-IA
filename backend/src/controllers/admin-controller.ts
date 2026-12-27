@@ -1,5 +1,3 @@
-// src/controllers/admin-controller.ts
-
 import { compare, hash } from "bcrypt";
 import { NextFunction, Request, Response } from "express";
 import fs from "fs";
@@ -10,11 +8,10 @@ import User from "../models/User.js";
 import cloudinary from "../utils/cloudinary.js";
 
 // Interface locale pour étendre Request avec les propriétés Multer et 'user'
-// AJOUTE LE CHAMP 'permissions' ICI
 interface CustomRequest extends Request {
-    body: any; // <-- Ajouté pour corriger l'erreur de propriété 'body'
-    file?: Express.Multer.File; // <-- MODIFIÉ ICI
-    files?: Express.Multer.File[]; // <-- MODIFIÉ ICI (si vous utilisez req.files pour plusieurs uploads)
+    body: any;
+    file?: Express.Multer.File;
+    files?: Express.Multer.File[];
     user?: {
         _id: string;
         name: string;
@@ -107,7 +104,6 @@ export const updateUserByAdmin = async (req: CustomRequest, res: Response, next:
             return res.status(404).json({ message: "Utilisateur non trouvé." });
         }
 
-        // req.user est maintenant reconnu ici grâce à CustomRequest
         const requesterId = req.user?._id;
 
         if (requesterId === userId && role && role !== "admin") {
@@ -132,7 +128,6 @@ export const updateUserByAdmin = async (req: CustomRequest, res: Response, next:
             updateFields.role = role;
         }
 
-        // req.file est maintenant reconnu ici grâce à CustomRequest
         if (req.file) {
             try {
                 if (user.profileImage && user.profileImage !== "/pdp_none.png") {
@@ -354,7 +349,7 @@ export const deletePromptTemplate = async (req: Request, res: Response, next: Ne
     }
 };
 
-// --- NOUVELLE FONCTION POUR LES ARTICLES ---
+// Articles
 
 export const adminGetAllArticles = async (req: Request, res: Response) => {
     try {

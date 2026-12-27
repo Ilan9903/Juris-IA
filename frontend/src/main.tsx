@@ -5,7 +5,7 @@ import ReactDOM from "react-dom/client";
 import { Toaster } from "react-hot-toast";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
-import { AuthProvider } from "./context/AuthContext.tsx"; // Assure-toi que le chemin est correct
+import { AuthProvider } from "./context/AuthContext.tsx";
 import { UIProvider } from "./context/UIContext.tsx";
 import "./index.css";
 

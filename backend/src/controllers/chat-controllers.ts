@@ -1,4 +1,3 @@
-// src/controllers/chat-controllers.ts
 import { NextFunction, Request, Response } from "express";
 import OpenAI from "openai";
 import { configureOpenAI } from "../config/openai-config.js";
@@ -104,13 +103,13 @@ export const addMessageToConversation = async (req: Request, res: Response, next
         }
       } catch (titleError) {
         console.error("Erreur lors de la génération du titre par l'IA:", titleError);
-        // En cas d'erreur, on utilise l'ancienne méthode (tronquer le message)
+        // En cas d'erreur, on tronque le message
         conversation.title = message.substring(0, 40) + (message.length > 40 ? "..." : "");
         newTitle = conversation.title;
       }
     }
 
-    // Logique existante pour le prompt système
+    // Prompt système
     const juridicalPrompt = await PromptTemplate.findOne({ name: "ASSISTANT_JURIDIQUE_GENERAL", status: "published" });
     const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [];
     if (juridicalPrompt) {

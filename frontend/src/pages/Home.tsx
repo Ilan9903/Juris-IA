@@ -1,4 +1,3 @@
-// frontend_src/pages/Home.tsx
 import { Box, Button, Card, CardActions, CardContent, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -16,18 +15,17 @@ interface Article {
 }
 
 const Home = () => {
-  const theme = useTheme(); // Hook 1
-  const navigate = useNavigate(); // Hook 2
+  const theme = useTheme();
+  const navigate = useNavigate();
 
-  // Appels de Hooks au niveau supérieur et dans le même ordre
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm")); // Hook 3
-  const isTablet = useMediaQuery(theme.breakpoints.between("sm", "md")); // Hook 4
-  const isDesktopSmall = useMediaQuery(theme.breakpoints.between("md", "lg")); // Hook 5
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isTablet = useMediaQuery(theme.breakpoints.between("sm", "md"));
+  const isDesktopSmall = useMediaQuery(theme.breakpoints.between("md", "lg"));
 
-  const [recentArticles, setRecentArticles] = useState<Article[]>([]); // Hook 6
-  const [loadingArticles, setLoadingArticles] = useState<boolean>(true); // Hook 7
+  const [recentArticles, setRecentArticles] = useState<Article[]>([]);
+  const [loadingArticles, setLoadingArticles] = useState<boolean>(true);
 
-  useEffect(() => { // Hook 8
+  useEffect(() => {
     const fetchArticles = async () => {
       setLoadingArticles(true);
       try {
@@ -37,11 +35,9 @@ const Home = () => {
         } else {
           console.warn("La réponse pour les articles récents n'est pas un tableau:", data);
           setRecentArticles([]);
-          // Optionnel: toast.error("Format de données d'articles incorrect.");
         }
       } catch (error) {
         console.error("Erreur lors de la récupération des articles récents:", error);
-        // Optionnel: toast.error("Impossible de charger les articles récents.");
         setRecentArticles([]);
       } finally {
         setLoadingArticles(false);
@@ -55,7 +51,6 @@ const Home = () => {
   };
 
   // Déterminer le nombre de slides à afficher en fonction des breakpoints
-  // Cette fonction n'est PAS un Hook et utilise les résultats des Hooks
   let slidesToShow = 3;
   let centerMode = false;
   let centerPadding = '0px';
@@ -63,19 +58,19 @@ const Home = () => {
   if (isMobile) { // Moins de 600px
     slidesToShow = 1;
     centerMode = true;
-    centerPadding = '20px'; // ou '0px' si vous ne voulez pas d'aperçu
+    centerPadding = '20px';
   } else if (isTablet) { // Entre 600px et 900px
     slidesToShow = 1; // Afficher 1 slide pour mieux voir le contenu sur tablette
     centerMode = true;
-    centerPadding = '50px'; // ou '0px'
+    centerPadding = '50px';
   } else if (isDesktopSmall) { // Entre 900px et 1200px
     slidesToShow = 2;
-    centerMode = true; // Peut être true ou false selon la préférence
-    centerPadding = '40px'; // Si centerMode est true
+    centerMode = true;
+    centerPadding = '40px';
   }
   // Pour les écrans > 1200px, slidesToShow reste à 3, centerMode à false.
 
-  // Configuration pour react-slick, utilisant les variables des Hooks
+  // Configuration pour react-slick
   const carouselSettings = {
     dots: true,
     infinite: recentArticles.length > slidesToShow, // Utiliser la variable calculée
@@ -87,43 +82,9 @@ const Home = () => {
     pauseOnHover: true,
     centerMode: centerMode, // Activer centerMode si moins de 3 slides sont affichées
     centerPadding: centerPadding,
-    // responsive: [ // Les 'settings' ici ne sont que des objets de configuration, pas des appels de Hooks
-    //   {
-    //     breakpoint: theme.breakpoints.values.lg, // ex: 1200px
-    //     settings: {
-    //       slidesToShow: 2,
-    //       slidesToScroll: 1,
-    //       infinite: recentArticles.length > 2,
-    //       centerMode: true,
-    //       centerPadding: '40px',
-    //     }
-    //   },
-    //   {
-    //     breakpoint: theme.breakpoints.values.md, // ex: 900px
-    //     settings: {
-    //       slidesToShow: 1,
-    //       slidesToScroll: 1,
-    //       infinite: recentArticles.length > 1,
-    //       centerMode: true,
-    //       centerPadding: '40px',
-    //     }
-    //   },
-    //   {
-    //     breakpoint: theme.breakpoints.values.sm, // ex: 600px
-    //     settings: {
-    //       slidesToShow: 1,
-    //       slidesToScroll: 1,
-    //       infinite: recentArticles.length > 1,
-    //       centerMode: true,
-    //       centerPadding: '20px',
-    //     }
-    //   }
-    // ]
   };
 
   const sliderWrapperWidth = '100%';
-
-  // Aucun return anticipé avant la fin de tous les appels de Hooks.
 
   return (
     <Box width={"100%"} sx={{ pt: { xs: 2, md: "80px" }, overflowX: 'hidden' }}>
@@ -152,7 +113,7 @@ const Home = () => {
           }}
         >
           <img
-            src="/robot.png" // Assurez-vous que les chemins des images sont corrects (dossier public)
+            src="/robot.png"
             alt="robot"
             style={{ width: isMobile ? "120px" : "180px", margin: "auto" }}
           />
@@ -176,8 +137,8 @@ const Home = () => {
               src="/chat.png"
               alt="chatbot"
               style={{
-                display: "block", // Changé en block pour que mx:auto fonctionne bien sur le parent
-                width: "100%", // L'image prend 100% de son nouveau parent Box
+                display: "block",
+                width: "100%", // L'image prend 100% de son parent Box
                 height: "auto", // Garder le ratio
                 borderRadius: 20,
                 boxShadow: "-5px -5px 105px #03a3c2",
@@ -201,8 +162,8 @@ const Home = () => {
               maxWidth: '1200px',
               mx: 'auto',
               width: sliderWrapperWidth, // Généralement 100% du parent
-              overflow: 'hidden', // Crucial pour les carrousels
-              // Le padding horizontal est maintenant mieux géré par centerPadding du slider
+              overflow: 'hidden',
+              // Le padding horizontal est géré par centerPadding du slider
               // ou par le padding des slides elles-mêmes si centerMode est false.
             }}>
               <Slider {...carouselSettings}>
@@ -217,7 +178,7 @@ const Home = () => {
                       flexDirection: "column",
                       justifyContent: "space-between",
                       minHeight: { xs: '180px', sm: '260px', md: '280px' },
-                      mx: { xs: 1, sm: 1.5, md: 2 },// Marge seulement si centerMode pour éviter double espacement
+                      mx: { xs: 1, sm: 1.5, md: 2 }, // Marge entre les cartes
                       justifyItems: "center",
                       transition: 'transform 0.3s ease',
                     }}>

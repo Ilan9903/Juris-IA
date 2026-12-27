@@ -96,7 +96,7 @@ const ProfileModal = () => {
 
     const fileInputRef = useRef<HTMLInputElement>(null);
 
-    // NOUVEL ÉTAT POUR LA CONFIRMATION DE MOT DE PASSE
+    // État pour la confirmation de mot de passe
     const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
     const [passwordConfirm, setPasswordConfirm] = useState(""); // Pour stocker le mot de passe entré
 
@@ -183,7 +183,7 @@ const ProfileModal = () => {
         }
     };
 
-    // LOGIQUE DE CONFIRMATION DE MOT DE PASSE MISE À JOUR
+    // Confirmation du mot de passe
     const handlePasswordConfirmSubmit = async () => {
         if (!passwordConfirm) {
             toast.error("Veuillez entrer votre mot de passe.");
@@ -258,7 +258,7 @@ const ProfileModal = () => {
                         </Box>
                     </>
                 ) : showPasswordConfirm ? (
-                    // NOUVELLE SECTION : Confirmation du mot de passe
+                    // Confirmation du mot de passe
                     <Box sx={{ mt: 2, mb: 2, display: "flex", flexDirection: "column", gap: 2 }}>
                         <Typography variant="body1">Confirme ton mot de passe pour modifier l'email :</Typography>
                         <TextField

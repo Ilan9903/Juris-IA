@@ -1,14 +1,11 @@
-// src/index.ts
-
 import dotenv from "dotenv";
 dotenv.config();
 
-// Assure-toi d'importer tous tes modèles Mongoose ici
-// CELA GARANTIT QUE LEURS SCHEMAS SONT ENREGISTRES AVANT QUE MOONGOOSE NE FASSE DES OPERATIONS DE DB
-import "./models/LegalArticle.js"; // Importe le modèle LegalArticle
-import "./models/Permission.js"; // <-- L'IMPORT CRUCIAL EST ICI
+// Importer les modèles enregistre leurs schémas avant toute opération sur la base
+import "./models/LegalArticle.js";
+import "./models/Permission.js";
 import "./models/PromptTemplate.js";
-import "./models/User.js"; // Importe le modèle User (même si tu n'utilises pas directement la variable ici, l'import enregistre le schéma)
+import "./models/User.js";
 
 import app from "./app.js"; // Importe l'application Express configurée
 import { connectToDatabase } from "./db/connection.js";

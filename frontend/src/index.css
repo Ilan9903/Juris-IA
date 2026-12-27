@@ -10,7 +10,7 @@ body {
   background-color: #0b1929;
   color: white;
   font-family: "Roboto Slab", serif;
-  /* Ajouter overflow-x: hidden; pour éviter tout défilement horizontal sur la page */
+  /* Évite tout défilement horizontal sur la page */
   overflow-x: hidden;
 }
 

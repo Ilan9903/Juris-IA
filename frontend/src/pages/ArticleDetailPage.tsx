@@ -1,12 +1,10 @@
-// frontend_src/pages/ArticleDetailPage.tsx
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Box, Button, Chip, CircularProgress, Container, Divider, Paper, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link as RouterLink, useParams } from 'react-router-dom';
-import { getArticleDetailsById } from '../helpers/api-communicator'; // Assurez-vous que le chemin est correct
+import { getArticleDetailsById } from '../helpers/api-communicator';
 
-// L'interface Article que vous avez définie (assurez-vous qu'elle est cohérente ou importez-la)
 interface Article {
     _id: string;
     title: string;
@@ -31,10 +29,8 @@ const ArticleDetailPage = () => {
                 setLoading(true);
                 setError(null);
                 try {
-                    // toast.loading("Chargement de l'article...", { id: "article-detail-load" }); // Optionnel
                     const data = await getArticleDetailsById(id);
                     setArticle(data);
-                    // toast.success("Article chargé !", { id: "article-detail-load" }); // Optionnel
                 } catch (err) {
                     console.error("Erreur lors de la récupération des détails de l'article:", err);
                     toast.error("Impossible de charger cet article.");
@@ -86,7 +82,7 @@ const ArticleDetailPage = () => {
         );
     }
 
-    // Formater les dates (optionnel, mais recommandé pour la lisibilité)
+    // Formater les dates
     const formatDate = (dateString?: string) => {
         if (!dateString) return 'Date inconnue';
         return new Date(dateString).toLocaleDateString('fr-FR', {
@@ -123,10 +119,7 @@ const ArticleDetailPage = () => {
                 )}
                 <Divider sx={{ my: 3, borderColor: 'rgba(255, 255, 255, 0.2)' }} />
 
-                {/* Pour afficher le contenu HTML potentiellement formaté (si votre contenu est du HTML sûr) */}
-                {/* <Typography component="div" dangerouslySetInnerHTML={{ __html: article.content }} sx={{ lineHeight: 1.7, '& p': {mb: 2} }} /> */}
-
-                {/* Pour afficher le contenu comme du texte simple avec respect des retours à la ligne */}
+                {/* Texte simple, avec respect des retours à la ligne */}
                 <Typography variant="body1" component="div" sx={{ whiteSpace: 'pre-wrap', lineHeight: 1.7, wordBreak: 'break-word' }}>
                     {article.content}
                 </Typography>

@@ -1,12 +1,8 @@
-// src/routes/admin-routes.ts
-
 import { Request, Router } from "express";
 import multer from "multer";
 import {
     adminGetAllArticles,
-    // prompt templates management
     createPromptTemplate,
-    // user management
     createUserByAdmin,
     deletePromptTemplate,
     deleteUser,
@@ -17,7 +13,7 @@ import {
     updatePromptTemplate,
     updateUserByAdmin,
 } from "../controllers/admin-controller.js";
-import { checkPermission } from "../utils/checkRole.js"; // <-- IMPORTE checkPermission
+import { checkPermission } from "../utils/checkRole.js";
 import { verifyToken } from "../utils/token-manager.js";
 
 const upload = multer({ dest: 'uploads/' });
@@ -29,18 +25,17 @@ interface AdminRequest extends Request {
         name: string;
         email: string;
         role: "user" | "admin" | "redacteur";
-        permissions?: string[]; // Ajoute les permissions ici aussi pour la cohérence
+        permissions?: string[];
     };
 }
 
 const adminRoutes = Router();
 
-// Exemple pour la route /auth-status
-// Cette route nécessite la permission de voir le tableau de bord admin, par exemple
+// Cette route nécessite la permission de voir le tableau de bord admin
 adminRoutes.get("/auth-status", verifyToken, checkPermission(["CAN_VIEW_ADMIN_DASHBOARD"]), (req: AdminRequest, res) => {
     const user = req.user;
 
-    if (!user || !user.permissions || !user.permissions.includes("CAN_VIEW_ADMIN_DASHBOARD")) { // Tu peux laisser cette vérification ou la supprimer si checkPermission est suffisant
+    if (!user || !user.permissions || !user.permissions.includes("CAN_VIEW_ADMIN_DASHBOARD")) {
         return res.status(403).json({ success: false, message: "Accès refusé" });
     }
 
@@ -57,7 +52,6 @@ adminRoutes.get("/auth-status", verifyToken, checkPermission(["CAN_VIEW_ADMIN_DA
     });
 });
 
-// Exemple pour la route /dashboard
 // Cette route nécessite la permission de voir le tableau de bord admin
 adminRoutes.get("/dashboard", verifyToken, checkPermission(["CAN_VIEW_ADMIN_DASHBOARD"]), (req, res) => {
     res.json({ message: "Bienvenue sur le tableau de bord admin !" });

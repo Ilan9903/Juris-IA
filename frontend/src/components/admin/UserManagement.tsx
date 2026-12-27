@@ -1,14 +1,13 @@
-// frontend_src/components/admin/UserManagement.tsx
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import { Box, CircularProgress, IconButton, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tooltip, Typography } from "@mui/material";
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { adminDeleteUser, adminGetAllUsers } from "../../helpers/api-communicator";
-import ConfirmationModal from '../modals/ConfirmationModal'; // Importer la modale de confirmation
+import ConfirmationModal from '../modals/ConfirmationModal';
 import EditUserModal from '././modals/EditUserModal';
 
-// Définir un type pour l'utilisateur admin, plus complet
+// Utilisateur tel qu'affiché dans la page d'administration
 interface AdminUser {
     _id: string;
     name: string;

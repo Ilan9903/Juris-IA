@@ -99,13 +99,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setLoading(true);
       try {
         const data = await checkAuthStatus(); // data est { message: string, user: UserDataFromServer }
-        if (data && data.user) { // ✅ Vérifier data ET data.user
+        if (data && data.user) {
           setUser({
-            email: data.user.email, // ✅ Utiliser data.user.email
-            name: data.user.name,   // ✅ Utiliser data.user.name
-            profileImage: data.user.profileImage, // ✅ Utiliser data.user.profileImage
-            status: data.user.status || "offline",  // ✅ Utiliser data.user.status
-            role: data.user.role, // ✅ Récupérer le rôle
+            email: data.user.email,
+            name: data.user.name,
+            profileImage: data.user.profileImage,
+            status: data.user.status || "offline",
+            role: data.user.role,
           });
           setIsLoggedIn(true);
         } else {

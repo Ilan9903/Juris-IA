@@ -1,17 +1,12 @@
 import { NextFunction, Request, Response } from "express";
 import fs from "fs";
-import mammoth from 'mammoth'; // npm install mammoth
-import pdfParse from 'pdf-parse'; // npm install pdf-parse @types/pdf-parse
-// Pour @types/mammoth, s'il n'existe pas, vous pourriez devoir créer un fichier de déclaration .d.ts
-// ou l'utiliser sans types stricts pour cette bibliothèque au début.
+import mammoth from 'mammoth';
+import pdfParse from 'pdf-parse';
 
-import { configureOpenAI } from "../config/openai-config.js"; //
+import { configureOpenAI } from "../config/openai-config.js";
 
-// Limite de caractères pour le contexte envoyé à l'IA (à ajuster selon le modèle et vos tests)
-// GPT-4o a un contexte large, mais envoyer des documents entiers peut être coûteux et lent.
-// Pour GPT-4o mini, la limite sera plus petite. Par exemple, 16k tokens pour GPT-3.5-turbo-16k.
-// Un token est environ 3/4 d'un mot. 4000 tokens ~ 3000 mots.
-// 15000 caractères ~ 3000-4000 mots (très approximatif).
+// Limite de caractères pour le contexte envoyé à l'IA : un document entier serait coûteux et lent
+// 15000 caractères ~ 2400 mots en français
 const MAX_CONTEXT_CHARS = 15000;
 
 export const analyzeDocumentController = async (req: Request, res: Response, next: NextFunction) => {
@@ -23,8 +18,7 @@ export const analyzeDocumentController = async (req: Request, res: Response, nex
         }
 
         const { originalname, path: filePath, mimetype } = req.file;
-        // La question de l'utilisateur pourrait venir du corps de la requête (req.body)
-        // si elle est envoyée en même temps que le fichier dans un FormData.
+        // La question arrive avec le fichier, dans le même FormData
         const userQuestion = req.body.question || "Fais un résumé de ce document."; // Question par défaut
 
         console.log(`[${new Date().toISOString()}] --- analyzeDocumentController: Fichier: ${originalname}, Type: ${mimetype}, Question: "${userQuestion}"`);
@@ -42,14 +36,13 @@ export const analyzeDocumentController = async (req: Request, res: Response, nex
             extractedText = result.value;
         } else if (mimetype === 'application/msword') { // .doc (support basique, peut échouer)
             try {
-                // Mammoth peut tenter de lire certains .doc mais c'est moins fiable
+                // Mammoth ne lit que le format .docx : un vrai .doc finit dans le catch
                 const result = await mammoth.extractRawText({ path: filePath });
                 extractedText = result.value;
                 if (!extractedText.trim()) throw new Error(".doc text extraction yielded empty result with mammoth");
             } catch (docError) {
                 console.warn(`[${new Date().toISOString()}] --- analyzeDocumentController: Mammoth a échoué pour .doc, tentative avec textract (si installé et configuré).`);
-                // Vous pourriez ici essayer une autre lib ou renvoyer une erreur plus spécifique pour .doc
-                // Pour l'instant, on le traite comme non supporté si mammoth échoue.
+                // Traité comme non supporté si mammoth échoue
                 fs.unlinkSync(filePath);
                 return res.status(400).json({ message: `Le format .doc est difficile à traiter. Essayez de convertir en .docx ou .pdf.` });
             }
@@ -83,8 +76,8 @@ export const analyzeDocumentController = async (req: Request, res: Response, nex
         const prompt = `Contexte fourni (extrait d'un document utilisateur):\n"""\n${documentContext}\n"""\n\nEn te basant STRICTEMENT sur le contexte ci-dessus, réponds à la question suivante de l'utilisateur:\nQuestion: "${userQuestion}"\n\nSi la réponse ne se trouve pas dans le contexte fourni, indique que l'information n'est pas présente dans le document. Ne fais pas d'hypothèses et ne cherche pas d'informations en dehors du contexte.`;
 
         const chatResponse = await openai.chat.completions.create({
-            model: "gpt-4.1-mini-2025-04-14", // Ou le modèle de votre choix
-            messages: [{ role: "user", content: prompt }], // Ou un rôle "system" pour le contexte et "user" pour la question
+            model: "gpt-4.1-mini-2025-04-14",
+            messages: [{ role: "user", content: prompt }],
         });
 
         const aiResponse = chatResponse.choices[0]?.message?.content;

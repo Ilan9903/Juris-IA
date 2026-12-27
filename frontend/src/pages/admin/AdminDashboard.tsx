@@ -1,4 +1,3 @@
-// frontend_src/pages/admin/AdminDashboard.tsx
 import ArticleIcon from '@mui/icons-material/Article';
 import PeopleIcon from '@mui/icons-material/People';
 import PsychologyIcon from '@mui/icons-material/Psychology';

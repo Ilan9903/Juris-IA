@@ -4,8 +4,8 @@ import fs from "fs"; // Pour la suppression des fichiers temporaires après Clou
 import mongoose from "mongoose";
 import User from "../models/User.js";
 import cloudinary from "../utils/cloudinary.js";
-import { COOKIE_NAME } from "../utils/constants.js"; // Assure-toi que COOKIE_NAME est correctement importé
-import { createToken } from "../utils/token-manager.js"; // Assure-toi que le chemin est correct
+import { COOKIE_NAME } from "../utils/constants.js";
+import { createToken } from "../utils/token-manager.js";
 
 
 // Cela indique à TypeScript la structure de res.locals.jwtData
@@ -65,7 +65,7 @@ export const userSignup = async (req: Request, res: Response, next: NextFunction
         email: user.email,
         profileImage: user.profileImage,
         status: user.status,
-        role: user.role, // Assure-toi que le rôle est défini dans le modèle User
+        role: user.role,
       });
   } catch (error) {
     console.log(`[${new Date().toISOString()}] --- userSignup Controller: ERREUR ---`, error);
@@ -156,7 +156,7 @@ export const verifyUser = async (req: Request, res: Response, next: NextFunction
         email: user.email,
         profileImage: user.profileImage,
         status: user.status,
-        role: user.role, // ✅ essentiel pour filtrer côté frontend
+        role: user.role, // essentiel pour filtrer côté frontend
       },
     });
   } catch (error) {
@@ -210,7 +210,7 @@ export const updateProfile = async (req: Request, res: Response) => {
   // console.log(`[${new Date().toISOString()}] --- updateProfile Controller: req.file:`, req.file);
   // console.log(`[${new Date().toISOString()}] --- updateProfile Controller: res.locals.jwtData:`, res.locals.jwtData);
   try {
-    const { name, status, email: newEmail } = req.body; // <-- Added newEmail extraction
+    const { name, status, email: newEmail } = req.body;
     // Utilisation de res.locals.jwtData.id qui doit être défini par le middleware d'authentification
     const user = await User.findById(res.locals.jwtData.id);
     if (!user) {
@@ -221,7 +221,7 @@ export const updateProfile = async (req: Request, res: Response) => {
     if (name) user.name = name;
     if (status) user.status = status;
 
-    // --- DÉBUT DE LA MODIFICATION: AJOUT DE LA LOGIQUE DE MISE À JOUR DE L'EMAIL ---
+    // Mise à jour de l'email
     if (newEmail && newEmail !== user.email) { // Check if newEmail is provided and different
       const existingUserWithNewEmail = await User.findOne({ email: newEmail });
       // If another user already has this email
@@ -258,10 +258,10 @@ export const updateProfile = async (req: Request, res: Response) => {
       message: "Profil utilisateur mis à jour.",
       user: {
         name: user.name,
-        email: user.email, // <-- Ensure updated email is sent back
+        email: user.email,
         status: user.status,
         profileImage: user.profileImage,
-        role: user.role, // Assure-toi que le rôle est défini dans le modèle User
+        role: user.role,
       },
     });
   } catch (err) {
@@ -283,12 +283,11 @@ export const verifyPassword = async (req: Request, res: Response, next: NextFunc
   const { password } = req.body;
   console.log(`[${new Date().toISOString()}] --- verifyPassword Controller: Mot de passe reçu du frontend: ${password ? "******" : "UNDEFINED/NULL"}`);
 
-  // === C'EST ICI QU'IL FAUT CHANGER : UTILISER res.locals.jwtData ===
-  const userId = res.locals.jwtData?.id; // Corrected
-  const userEmail = res.locals.jwtData?.email; // Corrected
+  const userId = res.locals.jwtData?.id;
+  const userEmail = res.locals.jwtData?.email;
 
-  console.log(`[${new Date().toISOString()}] --- verifyPassword Controller: ID Utilisateur depuis res.locals.jwtData: ${userId}`); // Log corrected
-  console.log(`[${new Date().toISOString()}] --- verifyPassword Controller: Email Utilisateur depuis res.locals.jwtData: ${userEmail}`); // Log corrected
+  console.log(`[${new Date().toISOString()}] --- verifyPassword Controller: ID Utilisateur depuis res.locals.jwtData: ${userId}`);
+  console.log(`[${new Date().toISOString()}] --- verifyPassword Controller: Email Utilisateur depuis res.locals.jwtData: ${userEmail}`);
 
 
   if (!password) {
@@ -296,7 +295,6 @@ export const verifyPassword = async (req: Request, res: Response, next: NextFunc
     return res.status(400).json({ message: "Le mot de passe est requis." });
   }
   if (!userId) {
-    // Le message d'erreur doit être cohérent avec l'origine de l'ID (res.locals.jwtData)
     console.log(`[${new Date().toISOString()}] --- verifyPassword Controller: Erreur: ID utilisateur manquant sur res.locals.jwtData. Non authentifié ?`);
     return res.status(401).json({ message: "Utilisateur non authentifié (ID manquant dans le token)." });
   }
@@ -399,7 +397,7 @@ export const deleteUserAccount = async (req: Request, res: Response, next: NextF
       return res.status(404).json({ message: "Utilisateur non trouvé." });
     }
 
-    // Optionnel : Nettoyer les ressources externes (ex: images sur Cloudinary)
+    // Nettoyer les ressources externes (ex: images sur Cloudinary)
     if (user.profileImage && !user.profileImage.includes("pdp_none.png")) {
       const publicIdWithFolder = user.profileImage.split('/').slice(-2).join('/').split('.')[0];
       if (publicIdWithFolder) {

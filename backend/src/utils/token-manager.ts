@@ -1,7 +1,5 @@
-// src/utils/token-manager.ts
-
-import { NextFunction, Request, Response } from "express"; // Assurez-vous que Request est importé
-import jwt, { SignOptions } from "jsonwebtoken"; // Importez SignOptions explicitement
+import { NextFunction, Request, Response } from "express";
+import jwt, { SignOptions } from "jsonwebtoken";
 import User from "../models/User.js";
 import { COOKIE_NAME } from "./constants.js";
 
@@ -16,9 +14,7 @@ export interface DecodedToken {
 
 // Interface locale pour étendre Request
 interface AuthenticatedRequest extends Request {
-  // Pour résoudre l'erreur TS2430:
-  // Définir explicitement signedCookies comme requis si le type de base l'exige.
-  // Record<string, any> est un type sûr et courant pour les cookies.
+  // signedCookies est requis par le type de base
   signedCookies: Record<string, any>;
 
   user?: {
@@ -35,7 +31,7 @@ export const createToken = (
   email: string,
   role: "user" | "admin" | "redacteur",
   name: string,
-  expiresInValue: string // Renommé pour éviter la confusion avec la clé de l'objet options
+  expiresInValue: string
 ) => {
   const JWT_SECRET = process.env.JWT_SECRET;
   if (!JWT_SECRET) {
@@ -59,7 +55,6 @@ export const verifyToken = async (req: AuthenticatedRequest, res: Response, next
     return res.status(500).json({ message: "Erreur de configuration serveur: JWT_SECRET manquant." });
   }
 
-  // Accéder à req.signedCookies (maintenant explicitement défini dans AuthenticatedRequest)
   const token = req.signedCookies && req.signedCookies[COOKIE_NAME];
   console.log(`[${new Date().toISOString()}] --- verifyToken Middleware: Cookie '${COOKIE_NAME}' récupéré:`, token ? "Présent" : "Absent ou vide");
 
@@ -73,9 +68,8 @@ export const verifyToken = async (req: AuthenticatedRequest, res: Response, next
       console.error(`[${new Date().toISOString()}] --- verifyToken Middleware: Token invalide ---`, err?.message);
       res.clearCookie(COOKIE_NAME, {
         path: "/",
-        // domain: process.env.COOKIE_DOMAIN, // Décommentez si vous utilisez un domaine spécifique pour les cookies
         httpOnly: true,
-        signed: true, // Important si vous utilisez des cookies signés
+        signed: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       });
@@ -89,7 +83,7 @@ export const verifyToken = async (req: AuthenticatedRequest, res: Response, next
 
       if (!user) {
         console.error(`[${new Date().toISOString()}] --- verifyToken Middleware: Utilisateur ${id} non trouvé dans la DB.`);
-        res.clearCookie(COOKIE_NAME, { /* ... options ... */ });
+        res.clearCookie(COOKIE_NAME, {});
         return res.status(401).json({ message: "Utilisateur non trouvé ou compte supprimé." });
       }
 

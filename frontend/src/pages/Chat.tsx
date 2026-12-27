@@ -1,7 +1,4 @@
-// frontend_src/pages/Chat.tsx
-
 // --- Imports de React et des librairies ---
-// CORRECTION 1: 'useLayoutEffect' est retiré car il a été remplacé par 'useEffect' pour le scroll.
 import React, { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
@@ -28,7 +25,7 @@ import red from "@mui/material/colors/red";
 import ChatItem from "../components/chat/ChatItem";
 import ChatItemSkeleton from "../components/chat/ChatItemSkeleton";
 import ConfirmationModal from "../components/modals/ConfirmationModal";
-import { useUI } from "../context/UIContext"; // Import du contexte UI pour le Drawer
+import { useUI } from "../context/UIContext";
 import { useAuth } from "../context/useAuth";
 import {
   analyzeDocumentWithQuestion,
@@ -52,7 +49,6 @@ type Message = {
   content: string;
 };
 
-// Le composant Chat reçoit maintenant les props pour le Drawer
 const Chat = ({ isDrawerOpen, setDrawerOpen }: { isDrawerOpen: boolean, setDrawerOpen: (isOpen: boolean) => void }) => {
   // --- Hooks et États ---
   const navigate = useNavigate();
@@ -200,14 +196,14 @@ const Chat = ({ isDrawerOpen, setDrawerOpen }: { isDrawerOpen: boolean, setDrawe
     }
   };
 
-  // MODIFICATION : Cette fonction va maintenant préparer la suppression et ouvrir la modale
+  // Prépare la suppression et ouvre la modale
   const handleDeleteConversation = async (e: React.MouseEvent, conversationId: string) => {
     e.stopPropagation(); // Empêche de cliquer sur l'item de liste en même temps
     setConversationToDelete(conversationId); // On stocke l'ID de la conversation à supprimer
     setConfirmModalOpen(true); // On ouvre la modale de confirmation
   };
 
-  // NOUVELLE FONCTION : Cette fonction sera appelée si l'utilisateur clique sur "Confirmer" dans la modale
+  // Appelée si l'utilisateur clique sur "Confirmer" dans la modale
   const handleConfirmDelete = async () => {
     if (!conversationToDelete) return; // Sécurité au cas où
 
@@ -394,7 +390,7 @@ const Chat = ({ isDrawerOpen, setDrawerOpen }: { isDrawerOpen: boolean, setDrawe
       </Box>
       <Divider sx={{ bgcolor: 'rgba(255,255,255,0.2)', my: 1 }} />
       <Box sx={{ p: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        {/* Conteneur cliquable pour le profil */}
+        {/* Avatar et nom de l'utilisateur */}
         <Box
           sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexGrow: 1, borderRadius: '8px', p: 1 }}
         >
@@ -409,9 +405,8 @@ const Chat = ({ isDrawerOpen, setDrawerOpen }: { isDrawerOpen: boolean, setDrawe
           </Typography>
         </Box>
 
-        {/* CORRECTION : Le bouton ouvre maintenant la modale */}
         <Tooltip title="Paramètres">
-          <IconButton onClick={openSettingsModal}> {/* <--- MODIFICATION ICI */}
+          <IconButton onClick={openSettingsModal}> {/* Ouvre la modale des paramètres */}
             <SettingsIcon sx={{ color: 'rgba(255,255,255,0.7)', '&:hover': { color: 'white' } }} />
           </IconButton>
         </Tooltip>
@@ -419,14 +414,14 @@ const Chat = ({ isDrawerOpen, setDrawerOpen }: { isDrawerOpen: boolean, setDrawe
     </Paper>
   );
 
-  // C'est cet objet de style qui cible la bonne zone
+  // Zone de défilement du chat
   const chatContainerSx = {
     flexGrow: 1, // Pour qu'il prenne l'espace vertical disponible
     overflowY: 'auto', // Pour activer le défilement vertical si besoin
     p: { xs: 1, sm: 2, md: 2 },
     bgcolor: "transparent",
 
-    // --- C'est ici que la magie opère, uniquement pour cet élément ---
+    // Barre de défilement, uniquement pour cet élément
     '&::-webkit-scrollbar': {
       width: '8px',
     },
@@ -434,7 +429,7 @@ const Chat = ({ isDrawerOpen, setDrawerOpen }: { isDrawerOpen: boolean, setDrawe
       backgroundColor: 'rgb(23, 35, 49)', // Fond sombre et discret
     },
     '&::-webkit-scrollbar-thumb': {
-      backgroundColor: 'rgba(0, 255, 252, 0.4)', // Poignée avec votre couleur d'accent
+      backgroundColor: 'rgba(0, 255, 252, 0.4)', // Poignée avec la couleur d'accent
       borderRadius: '4px',
       '&:hover': {
         backgroundColor: 'rgba(0, 255, 252, 0.7)', // Plus visible au survol
@@ -522,7 +517,7 @@ const Chat = ({ isDrawerOpen, setDrawerOpen }: { isDrawerOpen: boolean, setDrawe
                 type="file"
                 hidden
                 ref={fileInputRef}
-                onChange={handleFileChange} // CORRECTION : Connecter l'événement ici
+                onChange={handleFileChange}
                 accept=".txt,.pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                 disabled={isAnalyzing}
               />

@@ -1,8 +1,7 @@
-// frontend_src/pages/Signup.tsx
-import { Box, Button, Typography, useMediaQuery, useTheme } from "@mui/material"; // Importer useMediaQuery et useTheme
+import { Box, Button, Typography, useMediaQuery, useTheme } from "@mui/material";
 import React, { useEffect } from "react";
 import { toast } from "react-hot-toast";
-import { IoIosLogIn } from "react-icons/io"; // Assurez-vous que l'icône est pertinente pour l'inscription aussi
+import { IoIosLogIn } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 import CustomizedInput from "../components/shared/CustomizedInput";
 import { useAuth } from "../context/useAuth";
@@ -14,7 +13,7 @@ const Signup = () => {
 
   // hideRobot sera true si la largeur est <= 1249px
   const hideRobot = useMediaQuery('(max-width:1249px)');
-  // isMobile sera true si la largeur est <= breakpoint 'sm' (typiquement 600px)
+  // isMobile sera true sous le breakpoint 'sm' (moins de 600px)
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -43,12 +42,12 @@ const Signup = () => {
     // Conteneur principal de la page
     <Box
       width="100%"
-      minHeight="calc(100vh - 100px)" // Ajustez 64px à la hauteur de votre header si elle est différente
+      minHeight="calc(100vh - 100px)" // 100px : même valeur que ACTUAL_HEADER_HEIGHT dans App.tsx
       display="flex"
       alignItems="center"
       justifyContent="center" // Centre le contenu global horizontalement
       sx={{
-        pt: { xs: 2, md: 0 }, // Moins de padding en haut sur mobile
+        pt: { xs: 2, md: 0 }, // Padding en haut seulement sous le breakpoint md
         px: 2, // Padding horizontal global
         boxSizing: 'border-box',
       }}
@@ -72,7 +71,7 @@ const Signup = () => {
             sx={{ p: { md: 3 }, alignSelf: { md: 'stretch' } }}
           >
             <img
-              src="/airobot.png" // Assurez-vous que ce chemin est correct
+              src="/airobot.png"
               alt="Robot"
               style={{ width: "100%", maxWidth: "400px", maxHeight: '70vh', height: "auto", objectFit: 'contain' }}
             />
@@ -130,11 +129,10 @@ const Signup = () => {
                 fontSize: "1rem",
                 ":hover": {
                   bgcolor: "white",
-                  color: "#1f505f",// Variante plus foncée au survol
-                  // Ou bgcolor: "white", color: "black" si vous préférez ce style de survol
+                  color: "#1f505f", // Couleurs inversées au survol
                 },
               }}
-              endIcon={<IoIosLogIn />} // Vous pourriez vouloir une autre icône pour "s'inscrire", ex: PersonAddIcon
+              endIcon={<IoIosLogIn />}
             >
               S'inscrire
             </Button>

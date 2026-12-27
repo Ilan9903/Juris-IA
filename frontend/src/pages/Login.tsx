@@ -1,4 +1,3 @@
-// frontend_src/pages/Login.tsx
 import { Box, Button, Typography, useMediaQuery, useTheme } from "@mui/material";
 import React, { useEffect } from "react";
 import { toast } from "react-hot-toast";
@@ -14,7 +13,7 @@ const Login = () => {
 
   // hideRobot sera true si la largeur est <= 1249px
   const hideRobot = useMediaQuery('(max-width:1249px)');
-  // isMobile sera true si la largeur est <= breakpoint 'sm' (typiquement 600px)
+  // isMobile sera true sous le breakpoint 'sm' (moins de 600px)
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -41,12 +40,12 @@ const Login = () => {
   return (
     <Box // Conteneur principal de la page
       width="100%"
-      minHeight="calc(100vh - 100px)" // Ajustez 64px à la hauteur de votre header si elle est différente
+      minHeight="calc(100vh - 100px)" // 100px : même valeur que ACTUAL_HEADER_HEIGHT dans App.tsx
       display="flex"
       alignItems="center"
       justifyContent="center" // Centre le contenu global horizontalement
       sx={{
-        pt: { xs: 2, md: 0 }, // Moins de padding en haut sur mobile
+        pt: { xs: 2, md: 0 }, // Padding en haut seulement sous le breakpoint md
         px: 2, // Padding horizontal global
         boxSizing: 'border-box',
       }}
@@ -69,7 +68,7 @@ const Login = () => {
         {!hideRobot && (
           <Box
             flex={{ md: 0.6 }} // Donne un peu plus d'espace au robot s'il est visible
-            display="flex" // Assurez-vous que display est flex ici
+            display="flex"
             justifyContent="center"
             alignItems="center"
             sx={{ p: { md: 3 }, alignSelf: { md: 'stretch' } }} // Pour que le robot prenne de la hauteur aussi
@@ -101,10 +100,10 @@ const Login = () => {
             onSubmit={handleSubmit}
             sx={{
               width: "100%",
-              maxWidth: "420px", // Légèrement réduit pour un meilleur aspect
+              maxWidth: "420px",
               padding: { xs: "25px", sm: "30px" },
-              boxShadow: "0px 8px 25px rgba(0, 0, 0, 0.15)", // Ombre plus douce
-              borderRadius: "12px", // Coins plus arrondis
+              boxShadow: "0px 8px 25px rgba(0, 0, 0, 0.15)",
+              borderRadius: "12px",
               bgcolor: "#172331", // Fond légèrement différent pour se détacher
               backdropFilter: "blur(8px)",     // Effet de flou
             }}

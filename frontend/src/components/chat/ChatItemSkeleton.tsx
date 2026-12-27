@@ -1,4 +1,3 @@
-// frontend_src/components/chat/ChatItemSkeleton.tsx
 import { Box, Paper, Skeleton, Stack } from '@mui/material';
 
 const ChatItemSkeleton = ({ role }: { role: 'user' | 'assistant' }) => {

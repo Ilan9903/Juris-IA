@@ -3,7 +3,7 @@ import axios from "axios";
 // Configure Axios pour inclure les cookies dans chaque requête
 const api = axios.create({
   baseURL: "http://localhost:5000/api/v1",
-  withCredentials: true, // ✅ nécessaire pour les cookies
+  withCredentials: true, // nécessaire pour les cookies
 });
 
 export interface GetArticlesParams {
@@ -116,7 +116,7 @@ export const deleteCurrentUserAccount = async () => {
   return res.data;
 };
 
-// NOUVELLE FONCTION : Mettre à jour le statut de l'utilisateur
+// Mettre à jour le statut de l'utilisateur
 export const updateUserStatus = async (status: "online" | "idle" | "offline") => {
   const res = await api.put("/user/update-status", { status });
   if (res.status !== 200) throw new Error("Unable to update user status");
@@ -157,7 +157,7 @@ export const getRecentArticles = async (limit: number = 5) => { // Limite par d�
 
 export const getArticleCategoriesList = async () => {
   try {
-    const res = await api.get("/articles/categories"); // L'endpoint que nous avons corrigé
+    const res = await api.get("/articles/categories");
     if (res.status !== 200) {
       console.error("Erreur lors de la récupération des catégories d'articles:", res);
       throw new Error("Impossible de récupérer les catégories d'articles");
@@ -210,7 +210,7 @@ export const getArticleDetailsById = async (articleId: string) => {
   }
 };
 
-// NOUVELLE FONCTION pour envoyer un document et une question pour analyse
+// Envoyer un document et une question pour analyse
 export const analyzeDocumentWithQuestion = async (file: File, question: string) => {
   const formData = new FormData();
   formData.append('documentFile', file); // Correspond au nom attendu par multer
@@ -270,21 +270,21 @@ export const adminDeleteArticle = async (articleId: string) => {
   return res.data;
 };
 
-// NOUVELLE FONCTION pour créer un prompt
+// Créer un prompt
 export const adminCreatePrompt = async (promptData: { name: string; content: string; description?: string; category?: string; status?: string; }) => {
   const res = await axios.post("/admin/prompt", promptData);
   if (res.status !== 201) throw new Error("Impossible de créer le prompt");
   return res.data;
 };
 
-// NOUVELLE FONCTION pour mettre à jour un prompt
+// Mettre à jour un prompt
 export const adminUpdatePrompt = async (promptId: string, promptData: { name: string; content: string; description?: string; category?: string; status?: string; }) => {
   const res = await axios.put(`/admin/prompt/${promptId}`, promptData);
   if (res.status !== 200) throw new Error("Impossible de mettre à jour le prompt");
   return res.data;
 };
 
-// NOUVELLE FONCTION pour supprimer un prompt
+// Supprimer un prompt
 export const adminDeletePrompt = async (promptId: string) => {
   const res = await axios.delete(`/admin/prompt/${promptId}`);
   if (res.status !== 200) throw new Error("Impossible de supprimer le prompt");

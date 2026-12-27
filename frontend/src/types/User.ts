@@ -4,5 +4,5 @@ export interface User {
     email: string;
     profileImage?: string;
     status?: "online" | "idle" | "offline";
-    role?: "user" | "redacteur" | "admin"; // ✅ AJOUT ICI
+    role?: "user" | "redacteur" | "admin";
 }
